@@ -5,7 +5,7 @@ from datetime import timedelta,datetime, timezone
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from config import setting
+from initial_code_base.config import setting
 
 app = FastAPI(title="JWT Token Generator")
 

@@ -2,7 +2,7 @@ from fastmcp import FastMCP
 from fastmcp.server.auth.providers.jwt import JWTVerifier
 from fastmcp.server.dependencies import get_access_token
 
-from config import setting
+from initial_code_base.config import setting
 
 verifier = JWTVerifier(
     public_key=setting.JWT_SECRET,

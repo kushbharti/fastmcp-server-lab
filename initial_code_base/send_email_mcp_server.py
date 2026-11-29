@@ -6,7 +6,7 @@ from email.mime.text import MIMEText
 from fastmcp import FastMCP
 from decouple import config
 
-from config import setting
+from initial_code_base.config import setting
 
 mcp = FastMCP(
     name="Email sending MCP Server.."

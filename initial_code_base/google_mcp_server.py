@@ -1,9 +1,9 @@
-from config import setting
+from initial_code_base.config import setting
 
 from fastmcp.server.auth.providers.google import GoogleProvider
 from fastmcp import FastMCP
 from fastmcp.server.dependencies import get_access_token
-from send_email_mcp_server import _send
+from initial_code_base.send_email_mcp_server import _send
 
 verifier = GoogleProvider(
     client_id=setting.GOOGLE_CLIENT_ID,
