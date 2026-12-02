@@ -1,5 +1,7 @@
 import asyncio
 import os
+import json
+
 from dotenv import load_dotenv
 
 from langchain.mcp import MCPAdapter
@@ -24,13 +26,18 @@ async def main():
         
         print(f"Numbers of Tools ==> { len(tools)} \n\n")
         
-        print("Available tools:")
-        for tool in tools:
-            print(f"Tool Name ==> {tool.name} \n\n Tool Description ==> {tool.description} \n")
+        # print("Available tools:")
+        # for tool in tools:
+        #     print(f"Tool Name ==> {tool.name} \n\n Tool Description ==> {tool.description} \n")
 
         tool_search = [tool for tool in tools if tool.name == "tavily_search"][0]
         res = await tool_search.ainvoke({"query":"What is the capital of France?"})
-        print(res)
+        raw = res  # the outer list
+
+        inner_json = raw[0]["text"]
+        data = json.loads(inner_json)
+        
+        print(data["query"])
 
 if __name__ == "__main__":
     asyncio.run(main())
