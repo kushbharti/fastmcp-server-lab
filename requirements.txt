@@ -4,3 +4,6 @@ fastmcp_tasks
 ipykernel
 fastmcp[tasks]
 python-decouple
+langchain
+langchain[mcp]>=1.4.0
+dotenv
